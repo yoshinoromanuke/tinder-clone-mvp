@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* カスタムCSS変数（Tinder公式デザイン準拠） */
+@layer base {
+  :root {
+    /* カラーパレット */
+    --color-primary: #FD5068;
+    --color-primary-hover: #E8455D;
+    --color-primary-light: #FFE8EB;
+    --color-secondary: #42CCA8;
+    --color-gold: #FFCC00;
+    --color-purple: #7B68EE;
+    
+    /* フォントサイズ */
+    --text-hero: 3.5rem;      /* 56px - メインタイトル */
+    --text-subtitle: 1.5rem;  /* 24px - サブタイトル */
+    --text-body: 1rem;        /* 16px - 本文 */
+    --text-button: 1.125rem;  /* 18px - ボタンテキスト */
+    --text-caption: 0.875rem; /* 14px - キャプション */
+    --text-small: 0.75rem;    /* 12px - 小さなテキスト */
+    
+    /* フォントウェイト */
+    --font-light: 300;
+    --font-regular: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --font-bold: 700;
+    
+    /* レイアウト */
+    --container-max-width: 1200px;
+    --section-padding: 80px 0;
+    --button-height: 56px;
+    --button-border-radius: 28px;
+    --card-border-radius: 16px;
+    --input-height: 48px;
+    --input-border-radius: 8px;
+    
+    /* トランジション */
+    --transition-fast: 0.15s ease-out;
+    --transition-medium: 0.3s ease-out;
+    --transition-slow: 0.5s ease-out;
+    
+    /* シャドウ */
+    --hover-shadow: 0 8px 25px rgba(253, 80, 104, 0.3);
+  }
+  
+  /* ダークモード対応（将来の拡張用） */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      /* ダークモード時のカラー定義をここに追加 */
+    }
+  }
+}
+
+/* グローバルスタイル */
+@layer base {
+  body {
+    @apply text-gray-900 antialiased;
+  }
+  
+  /* スムーススクロール */
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* フォーカススタイル（アクセシビリティ） */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+/* コンポーネントユーティリティクラス */
+@layer components {
+  /* コンテナ */
+  .container-custom {
+    @apply mx-auto px-4 sm:px-6 lg:px-8;
+    max-width: var(--container-max-width);
+  }
+  
+  /* プライマリボタン */
+  .btn-primary {
+    @apply bg-primary text-white font-semibold px-8 py-4 rounded-full 
+           hover:bg-primary-hover hover:scale-105 
+           transition-all duration-300 ease-out
+           shadow-lg hover:shadow-xl;
+    height: var(--button-height);
+  }
+  
+  /* セカンダリボタン */
+  .btn-secondary {
+    @apply bg-white text-primary border-2 border-primary font-semibold px-8 py-4 rounded-full
+           hover:bg-primary hover:text-white
+           transition-all duration-300 ease-out;
+    height: var(--button-height);
+  }
+  
+  /* インプットフィールド */
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-lg
+           focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent
+           transition-all duration-200;
+    height: var(--input-height);
+  }
+}
+
+/* アニメーション */
+@layer utilities {
+  /* フェードイン */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-fadeIn {
+    animation: fadeIn 0.6s ease-out;
+  }
+  
+  /* パルス（CTA用） */
+  @keyframes pulse {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.05);
+    }
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse 2s infinite;
+  }
+}

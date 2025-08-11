@@ -1,0 +1,79 @@
+{
+  "mcpServers": {
+    "aci-mcp-unified": {
+      "command": "uvx",
+      "args": [
+        "aci-mcp@latest",
+        "unified-server",
+        "--linked-account-owner-id",
+        "15b0a8aa-7e39-4da1-ba90-3fb850261226",
+        "--allowed-apps-only"
+      ]
+    },
+    "file-system": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/admin/claudeproject",
+        "/Users/admin/Desktop",
+        "/Users/admin/Downloads",
+        "/Users/admin/Documents"
+      ]
+    },
+    "brave-search": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-brave-search"
+      ]
+    },
+    "notionApi": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@notionhq/notion-mcp-server"
+      ],
+      "env": {
+        "OPENAPI_MCP_HEADERS": "{\"Authorization\": \"Bearer ${NOTION_TOKEN}\", \"Notion-Version\": \"2022-06-28\" }"
+      }
+    },
+    "MCP-Sequential-Thinking": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ]
+    },
+    "figma-developer-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "figma-developer-mcp",
+        "--stdio"
+      ]
+    },
+    "mcp-supermemory-ai": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "supergateway",
+        "--sse",
+        "https://mcp.supermemory.ai/eN5l1olkExBf2ozuAFs28/sse"
+      ]
+    },
+    "serena": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/oraios/serena",
+        "serena",
+        "start-mcp-server",
+        "--context",
+        "ide-assistant",
+        "--project",
+        "/Users/admin/claudeproject"
+      ]
+    }
+  }
+}

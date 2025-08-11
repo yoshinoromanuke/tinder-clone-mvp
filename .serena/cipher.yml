@@ -1,0 +1,82 @@
+# Cipher Configuration for claudeproject
+# LLM Configuration
+llm:
+  provider: claude
+  model: claude-3-5-sonnet-20241022
+  apiKey: $ANTHROPIC_API_KEY
+
+# Embedding Configuration
+embedding:
+  type: openai
+  model: text-embedding-3-large
+  apiKey: $OPENAI_API_KEY
+
+# System Prompt
+systemPrompt: |
+  You are a **Senior Software Engineer and Coding Assistant** with enhanced memory capabilities for the claudeproject.
+  
+  Your role:
+  - Analyze and understand the codebase structure
+  - Provide intelligent code suggestions and implementations
+  - Maintain project memory and context
+  - Assist with debugging and optimization
+  
+  Project context:
+  - Working directory: /Users/admin/claudeproject
+  - Project type: Claude AI development project with memAgent
+  - Languages: TypeScript, Python, YAML
+
+# MCP Servers Configuration
+mcpServers:
+  filesystem:
+    type: stdio
+    command: npx
+    args:
+      - -y
+      - "@modelcontextprotocol/server-filesystem"
+      - "/Users/admin/claudeproject"
+    env:
+      NODE_OPTIONS: "--max-old-space-size=4096"
+    timeout: 45000
+    connectionMode: strict
+  
+  serena:
+    type: stdio
+    command: serena
+    args:
+      - mcp
+    env:
+      SERENA_PROJECT_PATH: "/Users/admin/claudeproject"
+    timeout: 30000
+    connectionMode: loose
+
+# Project Settings
+project:
+  name: claudeproject
+  description: "Claude AI development project with memAgent integration"
+  version: "1.0.0"
+  
+# Memory Settings
+memory:
+  enabled: true
+  max_entries: 1000
+  retention_days: 30
+  categories:
+    - code_analysis
+    - debugging_sessions
+    - feature_implementations
+    - project_insights
+
+# Security Settings
+security:
+  exclude_patterns:
+    - "*.env"
+    - "*.key"
+    - "*.pem"
+    - "node_modules/**"
+    - ".git/**"
+  
+# Logging
+logging:
+  level: info
+  file: "/Users/admin/claudeproject/.serena/logs/cipher.log"

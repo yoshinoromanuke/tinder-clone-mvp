@@ -1,0 +1,153 @@
+# =============================================
+# EditorConfig - エディタ設定の統一
+# https://editorconfig.org
+# =============================================
+
+# トップレベルの設定ファイル
+root = true
+
+# =============================================
+# すべてのファイルに適用される基本設定
+# =============================================
+[*]
+# 文字コード
+charset = utf-8
+
+# 改行コード（LF推奨）
+end_of_line = lf
+
+# ファイル末尾に改行を挿入
+insert_final_newline = true
+
+# 行末の空白を削除
+trim_trailing_whitespace = true
+
+# インデントスタイル（スペース推奨）
+indent_style = space
+
+# デフォルトのインデントサイズ
+indent_size = 2
+
+# 最大行長
+max_line_length = 120
+
+# =============================================
+# 言語・ファイルタイプ別の設定
+# =============================================
+
+# JavaScript / TypeScript
+[*.{js,jsx,ts,tsx,mjs,cjs}]
+indent_size = 2
+quote_type = single
+
+# JSON
+[*.json]
+indent_size = 2
+
+# YAML
+[*.{yml,yaml}]
+indent_size = 2
+
+# HTML / CSS / SCSS
+[*.{html,htm,css,scss,sass,less}]
+indent_size = 2
+
+# Vue / React / Angular
+[*.{vue,svelte}]
+indent_size = 2
+
+# Python
+[*.py]
+indent_size = 4
+max_line_length = 88  # Black formatter default
+
+# Java / Kotlin
+[*.{java,kt,kts}]
+indent_size = 4
+
+# C / C++ / C#
+[*.{c,cpp,cc,cxx,h,hpp,cs}]
+indent_size = 4
+
+# Go
+[*.go]
+indent_style = tab
+indent_size = 4
+
+# Ruby
+[*.{rb,rake}]
+indent_size = 2
+
+# PHP
+[*.php]
+indent_size = 4
+
+# Shell scripts
+[*.{sh,bash,zsh,fish}]
+indent_size = 2
+
+# Rust
+[*.rs]
+indent_size = 4
+max_line_length = 100
+
+# Swift
+[*.swift]
+indent_size = 4
+
+# SQL
+[*.sql]
+indent_size = 2
+
+# Dockerfile
+[{Dockerfile,Dockerfile.*}]
+indent_size = 2
+
+# Makefile（タブ必須）
+[{Makefile,makefile,GNUmakefile,*.mk}]
+indent_style = tab
+indent_size = 4
+
+# Markdown
+[*.{md,markdown}]
+trim_trailing_whitespace = false  # Markdownでは行末スペースに意味がある
+max_line_length = off
+
+# Git設定ファイル
+[{.gitignore,.gitattributes,.gitmodules}]
+indent_size = 2
+
+# 設定ファイル
+[*.{ini,toml,conf,cfg}]
+indent_size = 2
+
+# XML / SVG
+[*.{xml,svg}]
+indent_size = 2
+
+# プロトコルバッファ
+[*.proto]
+indent_size = 2
+
+# GraphQL
+[*.{graphql,gql}]
+indent_size = 2
+
+# Terraform
+[*.{tf,tfvars}]
+indent_size = 2
+
+# 環境変数ファイル
+[.env*]
+indent_size = 2
+
+# GitHub Actions
+[.github/workflows/*.{yml,yaml}]
+indent_size = 2
+
+# Package managers
+[{package.json,package-lock.json,yarn.lock,pnpm-lock.yaml}]
+indent_size = 2
+
+# プロジェクト固有の設定
+# 各プロジェクトのルートに.editorconfigを配置して上書き可能

@@ -1,0 +1,16 @@
+name: claudeproject
+description: "Claude AI development project with memAgent"
+root_path: /Users/admin/claudeproject
+language_servers:
+  - typescript
+  - python
+  - yaml
+settings:
+  auto_save: true
+  backup_enabled: true
+  max_file_size_mb: 50
+exclude_patterns:
+  - "node_modules/**"
+  - ".git/**"
+  - "*.log"
+  - ".env"

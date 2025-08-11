@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bash:*)",
+      "Bash(ls:*)",
+      "Bash(chmod:*)",
+      "Bash(cat:*)",
+      "Bash(/Users/admin/claudeproject/memAgent/serena-quick-fix.sh)",
+      "Bash([ -n \"$OPENAI_API_KEY\" ])"
+    ],
+    "deny": []
+  }
+}

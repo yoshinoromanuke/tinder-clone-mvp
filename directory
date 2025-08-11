@@ -1,0 +1,46 @@
+/Users/admin/
+│
+├── projects/                    【すべてのプロジェクトの親ディレクトリ】
+│   ├── personal/               【個人プロジェクト】
+│   │   ├── project1/
+│   │   ├── project2/
+│   │   └── experiments/       【実験的なコード】
+│   │
+│   ├── work/                   【仕事関連】
+│   │   ├── client-a/
+│   │   ├── client-b/
+│   │   └── internal/          【社内プロジェクト】
+│   │
+│   ├── learning/               【学習用】
+│   │   ├── tutorials/
+│   │   ├── courses/
+│   │   └── playground/
+│   │
+│   └── templates/              【テンプレート保管】
+│       ├── webapp/
+│       ├── api/
+│       └── mobile/
+│
+├── .claude-code/               【Claude Code設定（グローバル）】
+│   ├── config.json            【メイン設定ファイル】
+│   ├── env                    【環境変数】
+│   ├── mcp/                   【MCPサーバー設定】
+│   │   ├── config.json
+│   │   └── servers/
+│   ├── templates/             【プロジェクトテンプレート】
+│   ├── agents/                【AIエージェント設定】
+│   ├── commands/              【カスタムコマンド】
+│   └── logs/                  【ログファイル】
+│
+├── .config/                    【アプリケーション設定】
+│   └── claude/
+│       └── claude_desktop_config.json  【Claude Desktop設定】
+│
+├── Library/                    【macOSアプリ設定】
+│   └── Application Support/
+│       └── Cursor/
+│           └── User/
+│               ├── settings.json      【Cursor設定】
+│               └── keybindings.json   【キーバインド】
+│
+└── .zshrc                     【シェル設定ファイル】
